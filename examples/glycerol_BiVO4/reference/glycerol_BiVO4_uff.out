@@ -1,0 +1,800 @@
+
+     Program CONFORMATIONAL v.7.6 starts on 14Dec2026 at 19:42:32 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI), running on     1 processors
+
+     MPI processes distributed on     1 nodes
+     4688 MiB available memory on the printing compute node when the environment starts
+ 
+
+     conformational.x : conformational & adsorption search plugin
+     engines compiled in: uff, dft(+Environ), xtb, uma
+     algorithms: random sampling, RMSD-biased metadynamics, genetic crossing, Monte Carlo minimization
+     Reading input from ./results_uff/gly_bivo4_uff.pw.in
+
+     Conformational search parameters (&CONFORMATIONAL)
+     -------------------------------------------------
+     mode           = surface
+     engine         = uff
+     uff_param      = <QE>/CONFORMATIONAL/data/UFF.prm
+     refine_engine  = none   (relax, nrefine =    3)
+     search_method  = mtd+gc+mc
+     seed           =        12345
+     ninit          =     20
+     MC: nsteps =    300  T =    800.0 K  max_trans =   1.50 A  max_rot =   45.0  max_tors =  180.0 deg
+         P(trans,rot,tors,hop,flip) =  0.250 0.250 0.350 0.100 0.050
+     MTD: runs =   4  time =    1.00 ps  dt =  1.00 fs  T =   400.0 K
+          k_push =  0.0300 eV/atom  alpha =  1.000 A^-2  bias every   100.0 fs  dump every    50.0 fs
+     GC: pairs =    20
+     optimizer = lbfgs   fmax search/final =   0.0500  0.0100 eV/A   max steps =    300
+     ewin =  0.3000 eV  ethr =  0.0050 eV  rmsd_thr =  0.125 A
+     pw.x part of the input written to ./results_uff/gly_bivo4_uff.pw.in
+
+     System
+     ------
+     number of atoms      =    206
+     adsorbate atoms      =     14
+     free coordinates     =     42
+     cell vectors (A):
+       a(1) =    16.097700    0.000000    0.000000
+       a(2) =    -2.613365   15.884151    0.000000
+       a(3) =    11.293652   -9.587311   30.122321
+     surface normal =   0.0000  0.0000  1.0000   top of substrate =    20.1223 A
+       bonds: O1-C4 O1-H12 O2-C5 O2-H13 O3-C6 O3-H14 C4-C5 C4-C6 C4-H7 C5-H8
+       bonds: C5-H9 C6-H10 C6-H11
+     rotatable bonds      =      5
+       dihedral   1: C5 C4 O1 H12   (moves 2 atoms)
+       dihedral   2: C4 C5 O2 H13   (moves 2 atoms)
+       dihedral   3: C4 C6 O3 H14   (moves 2 atoms)
+       dihedral   4: O1 C4 C5 O2   (moves 5 atoms)
+       dihedral   5: O1 C4 C6 O3   (moves 5 atoms)
+     UFF engine ready, adsorbate atom types:
+       O193:O_3 O194:O_3 O195:O_3 C196:C_3 C197:C_3 C198:C_3 H199:H_ H200:H_
+       H201:H_ H202:H_ H203:H_ H204:H_ H205:H_ H206:H_
+       substrate type: O_3
+
+     === Stage 0: initial structures (20 random + input) ===
+     INIT     0  input   E =         0.172399 eV  dE =    0.0000  new #1          opt   23 st  nconf    1  
+     INIT     1  random  E =         0.152171 eV  dE =    0.0000  new #2          opt   58 st  nconf    2  
+     INIT     2  random  E =         0.278396 eV  dE =    0.1262  new #3          opt   56 st  nconf    3  
+     INIT     3  random  E =         0.113726 eV  dE =    0.0000  new #4          opt   64 st  nconf    4  
+     INIT     4  random  E =         0.147852 eV  dE =    0.0341  dup of #2       opt   66 st  nconf    4  
+     INIT     5  random  E =         0.136863 eV  dE =    0.0231  new #5          opt   47 st  nconf    5  
+     INIT     6  random  E =         0.191433 eV  dE =    0.0777  new #6          opt   43 st  nconf    6  
+     INIT     7  random  E =         0.159555 eV  dE =    0.0458  new #7          opt   66 st  nconf    7  
+     INIT     8  random  E =         0.175542 eV  dE =    0.0618  new #8          opt   51 st  nconf    8  
+     INIT     9  random  E =         0.125065 eV  dE =    0.0113  new #9          opt   47 st  nconf    9  
+     INIT    10  random  E =         0.164540 eV  dE =    0.0508  new #10         opt   41 st  nconf   10  
+     INIT    11  random  E =         0.227457 eV  dE =    0.1137  new #11         opt   38 st  nconf   11  
+     INIT    12  random  E =         0.140099 eV  dE =    0.0264  new #12         opt   52 st  nconf   12  
+     INIT    13  random  E =         0.169852 eV  dE =    0.0561  new #13         opt   80 st  nconf   13  
+     INIT    14  random  E =         0.217331 eV  dE =    0.1036  new #14         opt  110 st  nconf   14  
+     INIT    15  random  E =         0.295743 eV  dE =    0.1820  new #15         opt   90 st  nconf   15  
+     INIT    16  random  E =         0.146720 eV  dE =    0.0330  new #16         opt  123 st  nconf   16  
+     INIT    17  random  E =         0.273168 eV  dE =    0.1594  new #17         opt   56 st  nconf   17  
+     INIT    18  random  E =         0.145918 eV  dE =    0.0322  new #18         opt   57 st  nconf   18  
+     INIT    19  random  E =         0.144941 eV  dE =    0.0312  new #19         opt   57 st  nconf   19  
+     INIT    20  random  E =         0.133163 eV  dE =    0.0194  new #20         opt   41 st  nconf   20  
+
+     === Stage 1: RMSD-biased metadynamics (4 runs) ===
+
+     MTD run 1: k =   0.4200 eV  alpha =  1.000 A^-2  steps = 1000  start E =         0.113726
+       MD finished: 20 snapshots, 11 bias references, final T =    563.3 K
+      MTD     1    snap  E =         0.125491 eV  dE =    0.0118  new #21         opt   30 st  nconf   21  
+      MTD     2    snap  E =         0.096972 eV  dE =    0.0000  new #22         opt   41 st  nconf   22  
+      MTD     3    snap  E =         0.086745 eV  dE =    0.0000  new #23         opt   55 st  nconf   23  
+      MTD     4    snap  E =         0.075939 eV  dE =    0.0000  new #24         opt   67 st  nconf   24  
+      MTD     5    snap  E =         0.091893 eV  dE =    0.0160  new #25         opt   46 st  nconf   25  
+      MTD     6    snap  E =         0.028697 eV  dE =    0.0000  new #26         opt   73 st  nconf   26  
+      MTD     7    snap  E =         0.078318 eV  dE =    0.0496  new #27         opt   71 st  nconf   27  
+      MTD     8    snap  E =         0.116385 eV  dE =    0.0877  new #28         opt   64 st  nconf   28  
+      MTD     9    snap  E =         0.141090 eV  dE =    0.1124  new #29         opt   91 st  nconf   29  
+      MTD    10    snap  E =         0.132629 eV  dE =    0.1039  new #30         opt   97 st  nconf   30  
+      MTD    11    snap  E =         0.157688 eV  dE =    0.1290  new #31         opt   59 st  nconf   31  
+      MTD    12    snap  E =         0.169519 eV  dE =    0.1408  new #32         opt   62 st  nconf   32  
+      MTD    13    snap  E =         0.174911 eV  dE =    0.1462  new #33         opt   68 st  nconf   33  
+      MTD    14    snap  E =         0.203231 eV  dE =    0.1745  new #34         opt   36 st  nconf   34  
+      MTD    15    snap  E =         0.206797 eV  dE =    0.1781  new #35         opt   42 st  nconf   35  
+      MTD    16    snap  E =         0.168280 eV  dE =    0.1396  new #36         opt   37 st  nconf   36  
+      MTD    17    snap  E =         0.081577 eV  dE =    0.0529  new #37         opt   56 st  nconf   37  
+      MTD    18    snap  E =         0.087648 eV  dE =    0.0590  dup of #23      opt   69 st  nconf   37  
+      MTD    19    snap  E =         0.150331 eV  dE =    0.1216  new #38         opt   65 st  nconf   38  
+      MTD    20    snap  E =         0.150260 eV  dE =    0.1216  new #39         opt   36 st  nconf   39  
+
+     MTD run 2: k =   0.2100 eV  alpha =  1.000 A^-2  steps = 1000  start E =         0.075939
+       MD finished: 20 snapshots, 11 bias references, final T =    457.9 K
+      MTD     1    snap  E =         0.077939 eV  dE =    0.0492  dup of #2       opt   45 st  nconf   39  
+      MTD     2    snap  E =         0.079476 eV  dE =    0.0508  dup of #2       opt   55 st  nconf   39  
+      MTD     3    snap  E =         0.074178 eV  dE =    0.0455  dup of #2       opt   59 st  nconf   39  
+      MTD     4    snap  E =         0.064090 eV  dE =    0.0354  new #40         opt   42 st  nconf   40  
+      MTD     5    snap  E =         0.068704 eV  dE =    0.0400  dup of #40      opt   40 st  nconf   40  
+      MTD     6    snap  E =         0.087846 eV  dE =    0.0591  dup of #5       opt   54 st  nconf   40  
+      MTD     7    snap  E =         0.097016 eV  dE =    0.0683  new #41         opt   56 st  nconf   41  
+      MTD     8    snap  E =         0.084483 eV  dE =    0.0558  dup of #5       opt   43 st  nconf   41  
+      MTD     9    snap  E =         0.075273 eV  dE =    0.0466  new #42         opt   41 st  nconf   42  
+      MTD    10    snap  E =         0.081932 eV  dE =    0.0532  dup of #5       opt   40 st  nconf   42  
+      MTD    11    snap  E =         0.097651 eV  dE =    0.0690  dup of #41      opt   62 st  nconf   42  
+      MTD    12    snap  E =         0.154439 eV  dE =    0.1257  new #43         opt   46 st  nconf   43  
+      MTD    13    snap  E =         0.151175 eV  dE =    0.1225  dup of #43      opt   39 st  nconf   43  
+      MTD    14    snap  E =         0.166950 eV  dE =    0.1383  new #44         opt   39 st  nconf   44  
+      MTD    15    snap  E =         0.130393 eV  dE =    0.1017  dup of #11      opt   46 st  nconf   44  
+      MTD    16    snap  E =         0.128863 eV  dE =    0.1002  dup of #11      opt   40 st  nconf   44  
+      MTD    17    snap  E =         0.151466 eV  dE =    0.1228  dup of #19      opt   43 st  nconf   44  
+      MTD    18    snap  E =         0.154562 eV  dE =    0.1259  dup of #22      opt   34 st  nconf   44  
+      MTD    19    snap  E =         0.155269 eV  dE =    0.1266  dup of #22      opt   41 st  nconf   44  
+      MTD    20    snap  E =         0.148261 eV  dE =    0.1196  dup of #19      opt   41 st  nconf   44  
+
+     MTD run 3: k =   0.4200 eV  alpha =  0.500 A^-2  steps = 1000  start E =         0.074178
+       MD finished: 20 snapshots, 11 bias references, final T =    484.7 K
+      MTD     1    snap  E =         0.067913 eV  dE =    0.0392  dup of #2       opt   45 st  nconf   44  
+      MTD     2    snap  E =         0.084232 eV  dE =    0.0555  new #45         opt   30 st  nconf   45  
+      MTD     3    snap  E =         0.065522 eV  dE =    0.0368  dup of #2       opt   54 st  nconf   45  
+      MTD     4    snap  E =         0.077584 eV  dE =    0.0489  new #46         opt   40 st  nconf   46  
+      MTD     5    snap  E =         0.102609 eV  dE =    0.0739  new #47         opt   38 st  nconf   47  
+      MTD     6    snap  E =         0.103490 eV  dE =    0.0748  dup of #47      opt   46 st  nconf   47  
+      MTD     7    snap  E =         0.112370 eV  dE =    0.0837  new #48         opt   43 st  nconf   48  
+      MTD     8    snap  E =         0.110072 eV  dE =    0.0814  new #49         opt   42 st  nconf   49  
+      MTD     9    snap  E =         0.126017 eV  dE =    0.0973  dup of #14      opt   41 st  nconf   49  
+      MTD    10    snap  E =         0.112282 eV  dE =    0.0836  dup of #11      opt   43 st  nconf   49  
+      MTD    11    snap  E =         0.096405 eV  dE =    0.0677  new #50         opt   52 st  nconf   50  
+      MTD    12    snap  E =         0.109889 eV  dE =    0.0812  dup of #11      opt   40 st  nconf   50  
+      MTD    13    snap  E =         0.165618 eV  dE =    0.1369  new #51         opt   26 st  nconf   51  
+      MTD    14    snap  E =         0.122213 eV  dE =    0.0935  new #52         opt   54 st  nconf   52  
+      MTD    15    snap  E =         0.059625 eV  dE =    0.0309  new #53         opt  101 st  nconf   53  
+      MTD    16    snap  E =         0.120083 eV  dE =    0.0914  dup of #52      opt   28 st  nconf   53  
+      MTD    17    snap  E =         0.069078 eV  dE =    0.0404  new #54         opt   39 st  nconf   54  
+      MTD    18    snap  E =         0.088413 eV  dE =    0.0597  new #55         opt   21 st  nconf   55  
+      MTD    19    snap  E =         0.090381 eV  dE =    0.0617  dup of #55      opt   30 st  nconf   55  
+      MTD    20    snap  E =         0.132789 eV  dE =    0.1041  new #56         opt   50 st  nconf   56  
+
+     MTD run 4: k =   0.2100 eV  alpha =  0.500 A^-2  steps = 1000  start E =         0.028697
+       MD finished: 20 snapshots, 11 bias references, final T =    436.4 K
+      MTD     1    snap  E =         0.026163 eV  dE =    0.0000  dup of #1       opt   38 st  nconf   56  
+      MTD     2    snap  E =         0.069254 eV  dE =    0.0431  dup of #5       opt   56 st  nconf   56  
+      MTD     3    snap  E =         0.134181 eV  dE =    0.1080  new #57         opt   45 st  nconf   57  
+      MTD     4    snap  E =         0.148033 eV  dE =    0.1219  dup of #35      opt   25 st  nconf   57  
+      MTD     5    snap  E =         0.150038 eV  dE =    0.1239  dup of #35      opt   27 st  nconf   57  
+      MTD     6    snap  E =         0.159166 eV  dE =    0.1330  new #58         opt   22 st  nconf   58  
+      MTD     7    snap  E =         0.178273 eV  dE =    0.1521  new #59         opt   26 st  nconf   59  
+      MTD     8    snap  E =         0.208706 eV  dE =    0.1825  new #60         opt   26 st  nconf   60  
+      MTD     9    snap  E =         0.146795 eV  dE =    0.1206  new #61         opt   39 st  nconf   61  
+      MTD    10    snap  E =         0.141652 eV  dE =    0.1155  new #62         opt   24 st  nconf   62  
+      MTD    11    snap  E =         0.147375 eV  dE =    0.1212  dup of #32      opt   41 st  nconf   62  
+      MTD    12    snap  E =         0.127611 eV  dE =    0.1014  dup of #24      opt   37 st  nconf   62  
+      MTD    13    snap  E =         0.129904 eV  dE =    0.1037  dup of #23      opt   24 st  nconf   62  
+      MTD    14    snap  E =         0.095306 eV  dE =    0.0691  dup of #13      opt   45 st  nconf   62  
+      MTD    15    snap  E =         0.090609 eV  dE =    0.0644  dup of #13      opt   51 st  nconf   62  
+      MTD    16    snap  E =         0.092380 eV  dE =    0.0662  dup of #13      opt   50 st  nconf   62  
+      MTD    17    snap  E =         0.127141 eV  dE =    0.1010  new #63         opt   36 st  nconf   63  
+      MTD    18    snap  E =         0.133077 eV  dE =    0.1069  new #64         opt   35 st  nconf   64  
+      MTD    19    snap  E =         0.145200 eV  dE =    0.1190  new #65         opt   37 st  nconf   65  
+      MTD    20    snap  E =         0.173360 eV  dE =    0.1472  new #66         opt   37 st  nconf   66  
+
+     === Stage 2: genetic crossing (20 children) ===
+       GC     1  site    E =         0.076415 eV  dE =    0.0503  dup of #7       opt   28 st  nconf   66  
+       GC     2  tors    E =         0.063835 eV  dE =    0.0377  dup of #3       opt   23 st  nconf   66  
+       GC     3  tors    E =         0.076374 eV  dE =    0.0502  dup of #6       opt    1 st  nconf   66  
+       GC     4  tors    E =         0.072856 eV  dE =    0.0467  dup of #6       opt    8 st  nconf   66  
+       GC     5  tors    E =         0.053361 eV  dE =    0.0272  new #67         opt    4 st  nconf   67  
+       GC     6  tors    E =         0.066541 eV  dE =    0.0404  dup of #3       opt   35 st  nconf   67  
+       GC     7  tors    E =         0.105480 eV  dE =    0.0793  new #68         opt   20 st  nconf   68  
+       GC     8  tors    E =         0.101018 eV  dE =    0.0749  new #69         opt    8 st  nconf   69  
+       GC     9  tors    E =         0.059325 eV  dE =    0.0332  dup of #2       opt    0 st  nconf   69  
+       GC    10  site    E =         0.089468 eV  dE =    0.0633  dup of #13      opt   33 st  nconf   69  
+       GC    11  site    E =         0.096182 eV  dE =    0.0700  dup of #16      opt   18 st  nconf   69  
+       GC    12  site    E =         0.037837 eV  dE =    0.0117  new #70         opt   47 st  nconf   70  
+       GC    13  tors    E =         0.106682 eV  dE =    0.0805  dup of #17      opt   18 st  nconf   70  
+       GC    14  tors    E =         0.106856 eV  dE =    0.0807  dup of #19      opt   19 st  nconf   70  
+       GC    15  tors    E =         0.053370 eV  dE =    0.0272  dup of #67      opt    4 st  nconf   70  
+       GC    16  site    E =         0.098637 eV  dE =    0.0725  new #71         opt    1 st  nconf   71  
+       GC    17  tors    E =         0.072679 eV  dE =    0.0465  dup of #6       opt    0 st  nconf   71  
+       GC    18  site    E =         0.076822 eV  dE =    0.0507  dup of #6       opt    1 st  nconf   71  
+       GC    19  site    E =         0.098056 eV  dE =    0.0719  dup of #16      opt   18 st  nconf   71  
+       GC    20  tors    E =         0.097628 eV  dE =    0.0715  dup of #16      opt    7 st  nconf   71  
+
+     === Stage 3: Monte Carlo with minimization (300 steps, T =   800.0 K) ===
+       MC     1  tors    E =         0.056564 eV  dE =    0.0304  dup of #3       opt   34 st  nconf   71  
+       MC     2  tors    E =         0.072126 eV  dE =    0.0460  dup of #6       opt   17 st  nconf   71  
+       MC     3  tors    E =         0.051085 eV  dE =    0.0249  dup of #3       opt   16 st  nconf   71  accepted
+       MC     4  rot     E =         0.058733 eV  dE =    0.0326  new #72         opt    2 st  nconf   72  accepted
+       MC     5  rot     E =         0.115119 eV  dE =    0.0890  new #73         opt    5 st  nconf   73  
+       MC     6  tors    E =         0.117422 eV  dE =    0.0913  new #74         opt   21 st  nconf   74  accepted
+       MC     7  flip    E =         0.186808 eV  dE =    0.1606  new #75         opt   46 st  nconf   75  accepted
+       MC     8  trans   E =         0.185005 eV  dE =    0.1588  dup of #75      opt    0 st  nconf   75  accepted
+       MC     9  trans   E =         0.157279 eV  dE =    0.1311  new #76         opt    0 st  nconf   76  accepted
+       MC    10  tors    E =         0.122598 eV  dE =    0.0964  new #77         opt   22 st  nconf   77  accepted
+       MC    11  trans   E =         0.105853 eV  dE =    0.0797  new #78         opt   49 st  nconf   78  accepted
+       MC    12  trans   E =         0.135159 eV  dE =    0.1090  new #79         opt    1 st  nconf   79  accepted
+       MC    13  tors    E =         0.115356 eV  dE =    0.0892  new #80         opt   73 st  nconf   80  accepted
+       MC    14  trans   E =         0.120296 eV  dE =    0.0941  dup of #77      opt   41 st  nconf   80  accepted
+       MC    15  hop     E =         0.097836 eV  dE =    0.0717  new #81         opt   43 st  nconf   81  accepted
+       MC    16  tors    E =         0.131438 eV  dE =    0.1053  new #82         opt   34 st  nconf   82  accepted
+       MC    17  tors    E =         0.139237 eV  dE =    0.1131  new #83         opt   21 st  nconf   83  accepted
+       MC    18  rot     E =         0.154006 eV  dE =    0.1278  dup of #47      opt    1 st  nconf   83  accepted
+       MC    19  trans   E =         0.169892 eV  dE =    0.1437  dup of #57      opt    1 st  nconf   83  accepted
+       MC    20  tors    E =         0.167024 eV  dE =    0.1409  dup of #57      opt   21 st  nconf   83  accepted
+       MC    21  trans   E =         0.139642 eV  dE =    0.1135  dup of #83      opt   41 st  nconf   83  accepted
+       MC    22  rot     E =         0.159638 eV  dE =    0.1335  new #84         opt   13 st  nconf   84  accepted
+       MC    23  hop     E =         0.089875 eV  dE =    0.0637  dup of #15      opt   19 st  nconf   84  accepted
+       MC    24  trans   E =         0.091257 eV  dE =    0.0651  new #85         opt   34 st  nconf   85  accepted
+       MC    25  trans   E =         0.114422 eV  dE =    0.0883  new #86         opt    1 st  nconf   86  accepted
+       walker restarted from conformer #2
+       MC    26  rot     E =         0.041889 eV  dE =    0.0157  dup of #2       opt    2 st  nconf   86  accepted
+       MC    27  tors    E =         0.023350 eV  dE =    0.0000  new #87         opt   19 st  nconf   87  accepted
+       MC    28  tors    E =         0.208517 eV  dE =    0.1852  new #88         opt   10 st  nconf   88  
+       MC    29  trans   E =         0.034190 eV  dE =    0.0108  dup of #2       opt   46 st  nconf   88  
+       MC    30  tors    E =         0.004772 eV  dE =    0.0000  new #89         opt   17 st  nconf   89  accepted
+       MC    31  tors    E =         0.040498 eV  dE =    0.0357  new #90         opt   32 st  nconf   90  
+       MC    32  tors    E =         0.089312 eV  dE =    0.0845  new #91         opt   41 st  nconf   91  
+       MC    33  trans   E =         0.076940 eV  dE =    0.0722  dup of #12      opt   48 st  nconf   91  accepted
+       MC    34  trans   E =         0.111169 eV  dE =    0.1064  new #92         opt    0 st  nconf   92  
+       MC    35  rot     E =         0.076822 eV  dE =    0.0721  new #93         opt   17 st  nconf   93  accepted
+       MC    36  rot     E =         0.076278 eV  dE =    0.0715  dup of #93      opt   17 st  nconf   93  accepted
+       MC    37  tors    E =         0.116118 eV  dE =    0.1113  dup of #31      opt   17 st  nconf   93  
+       MC    38  tors    E =         0.099490 eV  dE =    0.0947  new #94         opt   22 st  nconf   94  accepted
+       MC    39  tors    E =         0.090794 eV  dE =    0.0860  new #95         opt   13 st  nconf   95  accepted
+       MC    40  rot     E =         0.080740 eV  dE =    0.0760  dup of #93      opt    4 st  nconf   95  accepted
+       MC    41  tors    E =         0.118671 eV  dE =    0.1139  dup of #30      opt   43 st  nconf   95  
+       MC    42  rot     E =         0.084694 eV  dE =    0.0799  new #96         opt   12 st  nconf   96  accepted
+       MC    43  hop     E =         0.097535 eV  dE =    0.0928  dup of #94      opt    0 st  nconf   96  accepted
+       MC    44  tors    E =         0.166739 eV  dE =    0.1620  new #97         opt   30 st  nconf   97  accepted
+       MC    45  flip    E =         0.121289 eV  dE =    0.1165  new #98         opt   17 st  nconf   98  accepted
+       MC    46  tors    E =         0.149288 eV  dE =    0.1445  new #99         opt   29 st  nconf   99  
+       MC    47  hop     E =         0.170614 eV  dE =    0.1658  new #100        opt    0 st  nconf  100  accepted
+       MC    48  rot     E =         0.183335 eV  dE =    0.1786  new #101        opt    0 st  nconf  101  accepted
+       MC    49  rot     E =         0.184757 eV  dE =    0.1800  dup of #101     opt    0 st  nconf  101  accepted
+       MC    50  trans   E =         0.202851 eV  dE =    0.1981  new #102        opt    0 st  nconf  102  
+       MC    51  tors    E =         0.167531 eV  dE =    0.1628  new #103        opt   17 st  nconf  103  accepted
+       MC    52  rot     E =         0.171832 eV  dE =    0.1671  dup of #103     opt    0 st  nconf  103  accepted
+       MC    53  rot     E =         0.162254 eV  dE =    0.1575  new #104        opt    0 st  nconf  104  accepted
+       MC    54  rot     E =         0.158538 eV  dE =    0.1538  dup of #104     opt    0 st  nconf  104  accepted
+       MC    55  hop     E =         0.171004 eV  dE =    0.1662  dup of #103     opt    0 st  nconf  104  accepted
+       walker restarted from conformer #1
+       MC    56  trans   E =         0.005347 eV  dE =    0.0006  dup of #1       opt   48 st  nconf  104  accepted
+       MC    57  tors    E =        -0.004729 eV  dE =    0.0000  new #105        opt   70 st  nconf  105  accepted
+       MC    58  rot     E =         0.020296 eV  dE =    0.0250  new #106        opt   36 st  nconf  106  accepted
+       MC    59  flip    E =         0.133360 eV  dE =    0.1381  new #107        opt    5 st  nconf  107  
+       MC    60  tors    E =         0.020296 eV  dE =    0.0250  dup of #106     opt    0 st  nconf  107  accepted
+       MC    61  tors    E =         0.020296 eV  dE =    0.0250  dup of #106     opt    0 st  nconf  107  accepted
+       MC    62  flip    E =         0.126777 eV  dE =    0.1315  new #108        opt    3 st  nconf  108  
+       MC    63  rot     E =         0.021807 eV  dE =    0.0265  dup of #106     opt    0 st  nconf  108  accepted
+       MC    64  tors    E =         0.044302 eV  dE =    0.0490  new #109        opt   47 st  nconf  109  accepted
+       MC    65  tors    E =         0.079694 eV  dE =    0.0844  new #110        opt   17 st  nconf  110  accepted
+       MC    66  hop     E =         0.193519 eV  dE =    0.1982  new #111        opt    0 st  nconf  111  
+       MC    67  tors    E =         0.094207 eV  dE =    0.0989  new #112        opt   41 st  nconf  112  accepted
+       MC    68  rot     E =         0.114285 eV  dE =    0.1190  dup of #38      opt   34 st  nconf  112  
+       MC    69  hop     E =         0.175037 eV  dE =    0.1798  new #113        opt   22 st  nconf  113  
+       MC    70  flip    E =         0.174341 eV  dE =    0.1791  new #114        opt    4 st  nconf  114  accepted
+       MC    71  tors    E =         0.215411 eV  dE =    0.2201  new #115        opt   17 st  nconf  115  accepted
+       MC    72  rot     E =         0.214281 eV  dE =    0.2190  dup of #115     opt    0 st  nconf  115  accepted
+       MC    73  tors    E =         0.156592 eV  dE =    0.1613  dup of #77      opt   38 st  nconf  115  accepted
+       MC    74  tors    E =         0.189787 eV  dE =    0.1945  new #116        opt   37 st  nconf  116  accepted
+       MC    75  trans   E =         0.215696 eV  dE =    0.2204  new #117        opt    1 st  nconf  117  accepted
+       MC    76  tors    E =         0.152551 eV  dE =    0.1573  new #118        opt   37 st  nconf  118  accepted
+       MC    77  rot     E =         0.162388 eV  dE =    0.1671  new #119        opt    0 st  nconf  119  accepted
+       MC    78  trans   E =         0.182038 eV  dE =    0.1868  new #120        opt   56 st  nconf  120  
+       MC    79  tors    E =         0.178882 eV  dE =    0.1836  dup of #120     opt   17 st  nconf  120  
+       MC    80  tors    E =         0.179835 eV  dE =    0.1846  new #121        opt   17 st  nconf  121  accepted
+       MC    81  rot     E =         0.170021 eV  dE =    0.1747  new #122        opt    1 st  nconf  122  accepted
+       MC    82  trans   E =         0.197004 eV  dE =    0.2017  new #123        opt    0 st  nconf  123  accepted
+       walker restarted from conformer #2
+       MC    83  rot     E =         0.052507 eV  dE =    0.0572  new #124        opt   35 st  nconf  124  
+       MC    84  hop     E =         0.092103 eV  dE =    0.0968  new #125        opt    1 st  nconf  125  
+       MC    85  trans   E =         0.057722 eV  dE =    0.0625  new #126        opt    1 st  nconf  126  accepted
+       MC    86  flip    E =         0.088525 eV  dE =    0.0933  dup of #125     opt    2 st  nconf  126  accepted
+       MC    87  tors    E =         0.103246 eV  dE =    0.1080  new #127        opt   70 st  nconf  127  accepted
+       MC    88  trans   E =         0.104182 eV  dE =    0.1089  dup of #127     opt    0 st  nconf  127  accepted
+       MC    89  hop     E =         0.153170 eV  dE =    0.1579  new #128        opt    1 st  nconf  128  
+       MC    90  tors    E =         0.138672 eV  dE =    0.1434  dup of #62      opt   29 st  nconf  128  accepted
+       MC    91  tors    E =         0.189565 eV  dE =    0.1943  new #129        opt    5 st  nconf  129  accepted
+       MC    92  trans   E =         0.228825 eV  dE =    0.2336  new #130        opt    0 st  nconf  130  accepted
+       MC    93  hop     E =         0.191438 eV  dE =    0.1962  dup of #129     opt    0 st  nconf  130  accepted
+       MC    94  tors    E =         0.161748 eV  dE =    0.1665  new #131        opt   60 st  nconf  131  accepted
+       MC    95  rot     E =         0.158178 eV  dE =    0.1629  dup of #131     opt    1 st  nconf  131  accepted
+       MC    96  rot     E =         0.181820 eV  dE =    0.1865  new #132        opt    4 st  nconf  132  accepted
+       MC    97  rot     E =         0.177391 eV  dE =    0.1821  dup of #132     opt    1 st  nconf  132  accepted
+       MC    98  trans   E =         0.203195 eV  dE =    0.2079  new #133        opt   32 st  nconf  133  
+       MC    99  rot     E =         0.169353 eV  dE =    0.1741  dup of #90      opt   12 st  nconf  133  accepted
+       MC   100  tors    E =         0.124195 eV  dE =    0.1289  dup of #49      opt   23 st  nconf  133  accepted
+       MC   101  trans   E =         0.162519 eV  dE =    0.1672  dup of #90      opt   46 st  nconf  133  
+       MC   102  trans   E =         0.131402 eV  dE =    0.1361  dup of #56      opt   11 st  nconf  133  accepted
+       MC   103  trans   E =         0.148168 eV  dE =    0.1529  dup of #75      opt   33 st  nconf  133  accepted
+       MC   104  rot     E =         0.146430 eV  dE =    0.1512  dup of #78      opt   38 st  nconf  133  accepted
+       MC   105  tors    E =         0.216041 eV  dE =    0.2208  new #134        opt   17 st  nconf  134  
+       MC   106  flip    E =         0.123660 eV  dE =    0.1284  dup of #55      opt   13 st  nconf  134  accepted
+       MC   107  hop     E =         0.199436 eV  dE =    0.2042  dup of #133     opt    5 st  nconf  134  accepted
+       walker restarted from conformer #4
+       MC   108  tors    E =         0.052871 eV  dE =    0.0576  dup of #9       opt   48 st  nconf  134  accepted
+       MC   109  tors    E =         0.043187 eV  dE =    0.0479  dup of #7       opt   64 st  nconf  134  accepted
+       MC   110  tors    E =         0.069294 eV  dE =    0.0740  new #135        opt   20 st  nconf  135  accepted
+       MC   111  trans   E =         0.165157 eV  dE =    0.1699  dup of #95      opt   43 st  nconf  135  
+       MC   112  tors    E =         0.051812 eV  dE =    0.0565  dup of #9       opt   33 st  nconf  135  accepted
+       MC   113  tors    E =         0.059741 eV  dE =    0.0645  dup of #12      opt   54 st  nconf  135  accepted
+       MC   114  hop     E =         0.190835 eV  dE =    0.1956  dup of #118     opt    1 st  nconf  135  
+       MC   115  flip    E =         0.183192 eV  dE =    0.1879  new #136        opt   35 st  nconf  136  
+       MC   116  rot     E =         0.062659 eV  dE =    0.0674  dup of #12      opt    0 st  nconf  136  accepted
+       MC   117  trans   E =         0.086043 eV  dE =    0.0908  new #137        opt   30 st  nconf  137  
+       MC   118  trans   E =         0.111514 eV  dE =    0.1162  dup of #47      opt   31 st  nconf  137  
+       MC   119  trans   E =         0.090309 eV  dE =    0.0950  dup of #29      opt    0 st  nconf  137  
+       MC   120  tors    E =         0.056020 eV  dE =    0.0607  dup of #9       opt   31 st  nconf  137  accepted
+       MC   121  hop     E =         0.159873 eV  dE =    0.1646  new #138        opt   20 st  nconf  138  
+       MC   122  rot     E =         0.134040 eV  dE =    0.1388  new #139        opt    2 st  nconf  139  
+       MC   123  rot     E =         0.097403 eV  dE =    0.1021  dup of #32      opt   27 st  nconf  139  accepted
+       MC   124  tors    E =         0.063374 eV  dE =    0.0681  dup of #12      opt   31 st  nconf  139  accepted
+       MC   125  trans   E =         0.098454 eV  dE =    0.1032  new #140        opt   32 st  nconf  140  accepted
+       MC   126  flip    E =         0.173518 eV  dE =    0.1782  new #141        opt   48 st  nconf  141  accepted
+       MC   127  tors    E =         0.159267 eV  dE =    0.1640  new #142        opt   37 st  nconf  142  accepted
+       MC   128  tors    E =         0.140282 eV  dE =    0.1450  new #143        opt    5 st  nconf  143  accepted
+       MC   129  trans   E =         0.173792 eV  dE =    0.1785  new #144        opt    0 st  nconf  144  
+       MC   130  hop     E =         0.107437 eV  dE =    0.1122  new #145        opt    2 st  nconf  145  accepted
+       MC   131  tors    E =         0.107437 eV  dE =    0.1122  dup of #145     opt    0 st  nconf  145  accepted
+       MC   132  tors    E =         0.122282 eV  dE =    0.1270  dup of #54      opt   17 st  nconf  145  accepted
+       walker restarted from conformer #1
+       MC   133  trans   E =         0.056720 eV  dE =    0.0614  dup of #11      opt    1 st  nconf  145  
+       MC   134  trans   E =         0.061583 eV  dE =    0.0663  dup of #11      opt   32 st  nconf  145  
+       MC   135  flip    E =         0.140414 eV  dE =    0.1451  new #146        opt    5 st  nconf  146  
+       MC   136  tors    E =         0.007553 eV  dE =    0.0123  dup of #2       opt   57 st  nconf  146  accepted
+       MC   137  tors    E =         0.023319 eV  dE =    0.0280  dup of #4       opt   17 st  nconf  146  accepted
+       MC   138  flip    E =         0.134837 eV  dE =    0.1396  dup of #65      opt   42 st  nconf  146  
+       MC   139  trans   E =         0.035737 eV  dE =    0.0405  dup of #6       opt    1 st  nconf  146  accepted
+       MC   140  tors    E =         0.035645 eV  dE =    0.0404  dup of #6       opt   31 st  nconf  146  accepted
+       MC   141  tors    E =         0.022881 eV  dE =    0.0276  dup of #3       opt   35 st  nconf  146  accepted
+       MC   142  tors    E =         0.019638 eV  dE =    0.0244  dup of #3       opt   34 st  nconf  146  accepted
+       MC   143  trans   E =         0.057516 eV  dE =    0.0622  dup of #12      opt   31 st  nconf  146  
+       MC   144  rot     E =         0.045254 eV  dE =    0.0500  dup of #7       opt    2 st  nconf  146  
+       MC   145  trans   E =         0.017958 eV  dE =    0.0227  dup of #3       opt   33 st  nconf  146  accepted
+       MC   146  rot     E =         0.083299 eV  dE =    0.0880  new #147        opt   37 st  nconf  147  
+       MC   147  rot     E =         0.069808 eV  dE =    0.0745  new #148        opt   35 st  nconf  148  
+       MC   148  trans   E =         0.034701 eV  dE =    0.0394  new #149        opt   50 st  nconf  149  
+       MC   149  tors    E =         0.053624 eV  dE =    0.0584  dup of #12      opt   18 st  nconf  149  accepted
+       MC   150  tors    E =         0.057082 eV  dE =    0.0618  dup of #12      opt    2 st  nconf  149  accepted
+       MC   151  hop     E =         0.195031 eV  dE =    0.1998  dup of #128     opt   15 st  nconf  149  accepted
+       MC   152  trans   E =         0.209810 eV  dE =    0.2145  new #150        opt    0 st  nconf  150  accepted
+       MC   153  tors    E =         0.247402 eV  dE =    0.2521  new #151        opt   17 st  nconf  151  accepted
+       MC   154  tors    E =         0.241126 eV  dE =    0.2459  new #152        opt   19 st  nconf  152  accepted
+       MC   155  trans   E =         0.262731 eV  dE =    0.2675  new #153        opt    0 st  nconf  153  
+       MC   156  hop     E =         0.203817 eV  dE =    0.2085  new #154        opt    1 st  nconf  154  accepted
+       MC   157  rot     E =         0.203117 eV  dE =    0.2078  dup of #154     opt    0 st  nconf  154  accepted
+       walker restarted from conformer #3
+       MC   158  tors    E =         0.015399 eV  dE =    0.0201  dup of #3       opt   18 st  nconf  154  accepted
+       MC   159  hop     E =         0.184031 eV  dE =    0.1888  new #155        opt    3 st  nconf  155  
+       MC   160  flip    E =         0.147619 eV  dE =    0.1523  dup of #93      opt   15 st  nconf  155  
+       MC   161  trans   E =         0.083987 eV  dE =    0.0887  dup of #25      opt    2 st  nconf  155  accepted
+       MC   162  hop     E =         0.157921 eV  dE =    0.1626  new #156        opt    1 st  nconf  156  
+       MC   163  trans   E =         0.100074 eV  dE =    0.1048  dup of #42      opt    4 st  nconf  156  accepted
+       MC   164  trans   E =         0.088283 eV  dE =    0.0930  dup of #27      opt   16 st  nconf  156  accepted
+       MC   165  trans   E =         0.089255 eV  dE =    0.0940  new #157        opt    1 st  nconf  157  accepted
+       MC   166  trans   E =         0.096320 eV  dE =    0.1010  dup of #37      opt   15 st  nconf  157  accepted
+       MC   167  trans   E =         0.109844 eV  dE =    0.1146  dup of #54      opt   34 st  nconf  157  accepted
+       MC   168  tors    E =         0.276836 eV  dE =    0.2816  new #158        opt   10 st  nconf  158  
+       MC   169  trans   E =         0.082288 eV  dE =    0.0870  dup of #25      opt   16 st  nconf  158  accepted
+       MC   170  tors    E =         0.093670 eV  dE =    0.0984  dup of #43      opt   13 st  nconf  158  
+       MC   171  tors    E =         0.168942 eV  dE =    0.1737  new #159        opt   52 st  nconf  159  
+       MC   172  tors    E =         0.130211 eV  dE =    0.1349  dup of #70      opt   50 st  nconf  159  accepted
+       MC   173  trans   E =         0.152541 eV  dE =    0.1573  new #160        opt   50 st  nconf  160  accepted
+       MC   174  hop     E =         0.093564 eV  dE =    0.0983  dup of #37      opt   29 st  nconf  160  accepted
+       MC   175  trans   E =         0.035203 eV  dE =    0.0399  dup of #6       opt   59 st  nconf  160  accepted
+       MC   176  rot     E =         0.096427 eV  dE =    0.1012  dup of #39      opt   31 st  nconf  160  
+       MC   177  trans   E =         0.041814 eV  dE =    0.0465  new #161        opt   31 st  nconf  161  accepted
+       MC   178  trans   E =         0.113428 eV  dE =    0.1182  dup of #52      opt   35 st  nconf  161  accepted
+       MC   179  tors    E =         0.156201 eV  dE =    0.1609  new #162        opt   13 st  nconf  162  accepted
+       MC   180  trans   E =         0.168465 eV  dE =    0.1732  new #163        opt    0 st  nconf  163  accepted
+       MC   181  trans   E =         0.167653 eV  dE =    0.1724  dup of #163     opt    0 st  nconf  163  accepted
+       MC   182  rot     E =         0.174991 eV  dE =    0.1797  new #164        opt    0 st  nconf  164  accepted
+       walker restarted from conformer #2
+       MC   183  tors    E =         0.092188 eV  dE =    0.0969  dup of #35      opt   36 st  nconf  164  
+       MC   184  rot     E =         0.016362 eV  dE =    0.0211  new #165        opt   49 st  nconf  165  accepted
+       MC   185  hop     E =         0.097215 eV  dE =    0.1019  new #166        opt    1 st  nconf  166  
+       MC   186  flip    E =         0.090369 eV  dE =    0.0951  dup of #33      opt   16 st  nconf  166  
+       MC   187  tors    E =         0.057581 eV  dE =    0.0623  new #167        opt   36 st  nconf  167  
+       MC   188  hop     E =         0.084087 eV  dE =    0.0888  dup of #33      opt   20 st  nconf  167  
+       MC   189  hop     E =         0.090009 eV  dE =    0.0947  new #168        opt   48 st  nconf  168  accepted
+       MC   190  trans   E =         0.103441 eV  dE =    0.1082  dup of #46      opt    1 st  nconf  168  accepted
+       MC   191  trans   E =         0.134833 eV  dE =    0.1396  dup of #71      opt    2 st  nconf  168  accepted
+       MC   192  rot     E =         0.143253 eV  dE =    0.1480  dup of #92      opt    0 st  nconf  168  accepted
+       MC   193  tors    E =         0.136611 eV  dE =    0.1413  new #169        opt   13 st  nconf  169  accepted
+       MC   194  tors    E =         0.147488 eV  dE =    0.1522  dup of #92      opt   52 st  nconf  169  accepted
+       MC   195  trans   E =         0.156711 eV  dE =    0.1614  dup of #107     opt    0 st  nconf  169  accepted
+       MC   196  tors    E =         0.131932 eV  dE =    0.1367  dup of #169     opt    9 st  nconf  169  accepted
+       MC   197  flip    E =         0.057545 eV  dE =    0.0623  new #170        opt   13 st  nconf  170  accepted
+       MC   198  tors    E =         0.239750 eV  dE =    0.2445  new #171        opt   20 st  nconf  171  
+       MC   199  trans   E =         0.061181 eV  dE =    0.0659  dup of #170     opt    7 st  nconf  171  accepted
+       MC   200  rot     E =         0.064244 eV  dE =    0.0690  new #172        opt    0 st  nconf  172  accepted
+       MC   201  tors    E =         0.092209 eV  dE =    0.0969  new #173        opt    6 st  nconf  173  
+       MC   202  hop     E =         0.097131 eV  dE =    0.1019  new #174        opt    1 st  nconf  174  accepted
+       MC   203  rot     E =         0.097804 eV  dE =    0.1025  dup of #174     opt    0 st  nconf  174  accepted
+       MC   204  trans   E =         0.131185 eV  dE =    0.1359  dup of #169     opt    0 st  nconf  174  accepted
+       MC   205  tors    E =         0.137607 eV  dE =    0.1423  new #175        opt    9 st  nconf  175  accepted
+       MC   206  flip    E =         0.102145 eV  dE =    0.1069  dup of #46      opt   36 st  nconf  175  accepted
+       MC   207  rot     E =         0.095583 eV  dE =    0.1003  dup of #46      opt    0 st  nconf  175  accepted
+       walker restarted from conformer #5
+       MC   208  tors    E =         0.042750 eV  dE =    0.0475  dup of #9       opt   18 st  nconf  175  accepted
+       MC   209  tors    E =         0.045851 eV  dE =    0.0506  new #176        opt   35 st  nconf  176  accepted
+       MC   210  tors    E =         0.123841 eV  dE =    0.1286  dup of #70      opt   37 st  nconf  176  
+       MC   211  hop     E =         0.147211 eV  dE =    0.1519  new #177        opt    1 st  nconf  177  
+       MC   212  rot     E =         0.073471 eV  dE =    0.0782  dup of #23      opt   33 st  nconf  177  accepted
+       MC   213  tors    E =         0.047143 eV  dE =    0.0519  dup of #12      opt   61 st  nconf  177  accepted
+       MC   214  tors    E =         0.062860 eV  dE =    0.0676  new #178        opt   15 st  nconf  178  accepted
+       MC   215  tors    E =         0.120392 eV  dE =    0.1251  new #179        opt   37 st  nconf  179  
+       MC   216  rot     E =         0.060338 eV  dE =    0.0651  dup of #178     opt    0 st  nconf  179  accepted
+       MC   217  tors    E =         0.090061 eV  dE =    0.0948  dup of #36      opt   16 st  nconf  179  accepted
+       MC   218  rot     E =         0.098076 eV  dE =    0.1028  dup of #56      opt    1 st  nconf  179  
+       MC   219  trans   E =         0.100308 eV  dE =    0.1050  dup of #56      opt   42 st  nconf  179  accepted
+       MC   220  tors    E =         0.070758 eV  dE =    0.0755  dup of #22      opt   15 st  nconf  179  accepted
+       MC   221  hop     E =         0.167919 eV  dE =    0.1726  dup of #127     opt    5 st  nconf  179  
+       MC   222  flip    E =         0.077061 eV  dE =    0.0818  new #180        opt    1 st  nconf  180  accepted
+       MC   223  trans   E =         0.119140 eV  dE =    0.1239  dup of #68      opt    0 st  nconf  180  
+       MC   224  tors    E =         0.086482 eV  dE =    0.0912  dup of #36      opt   54 st  nconf  180  
+       MC   225  trans   E =         0.082089 eV  dE =    0.0868  new #181        opt   47 st  nconf  181  accepted
+       MC   226  trans   E =         0.092977 eV  dE =    0.0977  new #182        opt    2 st  nconf  182  accepted
+       MC   227  hop     E =         0.111962 eV  dE =    0.1167  new #183        opt    2 st  nconf  183  accepted
+       MC   228  tors    E =         0.087047 eV  dE =    0.0918  dup of #34      opt    5 st  nconf  183  accepted
+       MC   229  trans   E =         0.093811 eV  dE =    0.0985  new #184        opt   33 st  nconf  184  accepted
+       MC   230  rot     E =         0.108646 eV  dE =    0.1134  new #185        opt   33 st  nconf  185  accepted
+       MC   231  rot     E =         0.103999 eV  dE =    0.1087  dup of #185     opt    0 st  nconf  185  accepted
+       MC   232  hop     E =         0.135609 eV  dE =    0.1403  dup of #80      opt   12 st  nconf  185  accepted
+       walker restarted from conformer #1
+       MC   233  flip    E =         0.118515 eV  dE =    0.1232  new #186        opt    2 st  nconf  186  
+       MC   234  rot     E =         0.017251 eV  dE =    0.0220  dup of #3       opt   14 st  nconf  186  accepted
+       MC   235  rot     E =         0.110377 eV  dE =    0.1151  dup of #68      opt   17 st  nconf  186  
+       MC   236  trans   E =         0.051937 eV  dE =    0.0567  dup of #16      opt   35 st  nconf  186  
+       MC   237  tors    E =         0.068537 eV  dE =    0.0733  new #187        opt   38 st  nconf  187  
+       MC   238  rot     E =         0.023872 eV  dE =    0.0286  dup of #5       opt   20 st  nconf  187  accepted
+       MC   239  tors    E =         0.046315 eV  dE =    0.0510  dup of #10      opt   15 st  nconf  187  accepted
+       MC   240  tors    E =         0.021159 eV  dE =    0.0259  dup of #4       opt   16 st  nconf  187  accepted
+       MC   241  tors    E =         0.055213 eV  dE =    0.0599  dup of #15      opt   18 st  nconf  187  
+       MC   242  trans   E =         0.044841 eV  dE =    0.0496  new #188        opt   55 st  nconf  188  
+       MC   243  tors    E =         0.018457 eV  dE =    0.0232  dup of #3       opt   27 st  nconf  188  accepted
+       MC   244  rot     E =         0.030520 eV  dE =    0.0352  dup of #6       opt   33 st  nconf  188  
+       MC   245  trans   E =         0.006896 eV  dE =    0.0116  dup of #2       opt   47 st  nconf  188  accepted
+       MC   246  rot     E =         0.030069 eV  dE =    0.0348  dup of #6       opt    2 st  nconf  188  accepted
+       MC   247  trans   E =         0.081860 eV  dE =    0.0866  dup of #30      opt   24 st  nconf  188  accepted
+       MC   248  trans   E =         0.051032 eV  dE =    0.0558  dup of #14      opt   18 st  nconf  188  accepted
+       MC   249  hop     E =         0.157458 eV  dE =    0.1622  dup of #120     opt    0 st  nconf  188  
+       MC   250  hop     E =         0.050079 eV  dE =    0.0548  dup of #12      opt    1 st  nconf  188  accepted
+       MC   251  trans   E =         0.072923 eV  dE =    0.0777  new #189        opt   36 st  nconf  189  accepted
+       MC   252  tors    E =         0.074191 eV  dE =    0.0789  dup of #189     opt   22 st  nconf  189  accepted
+       MC   253  rot     E =         0.146509 eV  dE =    0.1512  new #190        opt   31 st  nconf  190  
+       MC   254  tors    E =         0.097430 eV  dE =    0.1022  dup of #51      opt   22 st  nconf  190  accepted
+       MC   255  trans   E =         0.068547 eV  dE =    0.0733  new #191        opt   20 st  nconf  191  accepted
+       MC   256  rot     E =         0.091191 eV  dE =    0.0959  dup of #45      opt   17 st  nconf  191  accepted
+       MC   257  hop     E =         0.154472 eV  dE =    0.1592  new #192        opt   14 st  nconf  192  
+       walker restarted from conformer #3
+       MC   258  rot     E =         0.026386 eV  dE =    0.0311  dup of #5       opt    1 st  nconf  192  accepted
+       MC   259  tors    E =         0.026029 eV  dE =    0.0308  dup of #5       opt   14 st  nconf  192  accepted
+       MC   260  trans   E =         0.044452 eV  dE =    0.0492  dup of #10      opt    2 st  nconf  192  accepted
+       MC   261  flip    E =         0.162855 eV  dE =    0.1676  dup of #134     opt   33 st  nconf  192  accepted
+       MC   262  hop     E =         0.147113 eV  dE =    0.1518  dup of #112     opt   15 st  nconf  192  accepted
+       MC   263  tors    E =         0.171656 eV  dE =    0.1764  dup of #141     opt   20 st  nconf  192  
+       MC   264  tors    E =         0.188208 eV  dE =    0.1929  new #193        opt   17 st  nconf  193  
+       MC   265  rot     E =         0.149312 eV  dE =    0.1540  dup of #118     opt    0 st  nconf  193  accepted
+       MC   266  rot     E =         0.147622 eV  dE =    0.1524  dup of #112     opt    0 st  nconf  193  accepted
+       MC   267  trans   E =         0.137879 eV  dE =    0.1426  new #194        opt    2 st  nconf  194  accepted
+       MC   268  rot     E =         0.133888 eV  dE =    0.1386  dup of #194     opt    0 st  nconf  194  accepted
+       MC   269  tors    E =         0.159729 eV  dE =    0.1645  new #195        opt   54 st  nconf  195  accepted
+       MC   270  trans   E =         0.176290 eV  dE =    0.1810  new #196        opt    0 st  nconf  196  accepted
+       MC   271  hop     E =         0.220430 eV  dE =    0.2252  new #197        opt    0 st  nconf  197  accepted
+       MC   272  tors    E =         0.214850 eV  dE =    0.2196  new #198        opt   38 st  nconf  198  accepted
+       MC   273  tors    E =         0.222246 eV  dE =    0.2270  new #199        opt   17 st  nconf  199  accepted
+       MC   274  tors    E =         0.187926 eV  dE =    0.1927  new #200        opt   33 st  nconf  200  accepted
+       MC   275  trans   E =         0.198225 eV  dE =    0.2030  new #192        opt   16 st  nconf  200  
+       MC   276  trans   E =         0.213840 eV  dE =    0.2186  new #191        opt    0 st  nconf  200  
+       MC   277  trans   E =         0.170378 eV  dE =    0.1751  new #190        opt    0 st  nconf  200  accepted
+       MC   278  trans   E =         0.169939 eV  dE =    0.1747  dup of #190     opt   30 st  nconf  200  accepted
+       MC   279  rot     E =         0.170852 eV  dE =    0.1756  dup of #190     opt    0 st  nconf  200  accepted
+       MC   280  trans   E =         0.182286 eV  dE =    0.1870  new #189        opt   13 st  nconf  200  accepted
+       MC   281  tors    E =         0.182286 eV  dE =    0.1870  dup of #189     opt    0 st  nconf  200  accepted
+       MC   282  trans   E =         0.175837 eV  dE =    0.1806  new #188        opt    1 st  nconf  200  accepted
+       walker restarted from conformer #5
+       MC   283  tors    E =         0.072252 eV  dE =    0.0770  dup of #27      opt   23 st  nconf  200  
+       MC   284  trans   E =         0.014413 eV  dE =    0.0191  dup of #3       opt   20 st  nconf  200  accepted
+       MC   285  hop     E =         0.098095 eV  dE =    0.1028  dup of #62      opt   14 st  nconf  200  accepted
+       MC   286  rot     E =         0.100377 eV  dE =    0.1051  dup of #62      opt    0 st  nconf  200  accepted
+       MC   287  rot     E =         0.105917 eV  dE =    0.1106  new #200        opt    2 st  nconf  200  
+       MC   288  hop     E =         0.180813 eV  dE =    0.1855  dup of #170     opt    0 st  nconf  200  accepted
+       MC   289  tors    E =         0.213963 eV  dE =    0.2187  new #199        opt   51 st  nconf  200  
+       MC   290  trans   E =         0.199387 eV  dE =    0.2041  new #198        opt    0 st  nconf  200  accepted
+       MC   291  rot     E =         0.198318 eV  dE =    0.2030  dup of #198     opt    0 st  nconf  200  accepted
+       MC   292  tors    E =         0.238563 eV  dE =    0.2433  discarded       opt   29 st  nconf  200  
+       MC   293  hop     E =         0.123308 eV  dE =    0.1280  new #197        opt    0 st  nconf  200  accepted
+       MC   294  trans   E =         0.124644 eV  dE =    0.1294  dup of #197     opt    0 st  nconf  200  accepted
+       MC   295  trans   E =         0.141012 eV  dE =    0.1457  new #196        opt    0 st  nconf  200  
+       MC   296  trans   E =         0.112902 eV  dE =    0.1176  dup of #73      opt    0 st  nconf  200  accepted
+       MC   297  tors    E =         0.156081 eV  dE =    0.1608  new #195        opt   15 st  nconf  200  accepted
+       MC   298  rot     E =         0.177476 eV  dE =    0.1822  new #194        opt    3 st  nconf  200  accepted
+       MC   299  tors    E =         0.173865 eV  dE =    0.1786  dup of #147     opt   64 st  nconf  200  accepted
+       MC   300  trans   E =         0.217961 eV  dE =    0.2227  discarded       opt   38 st  nconf  200  
+
+       MC acceptance:   71.7 %
+         trans :    83 moves,   72.3 % accepted
+         rot   :    61 moves,   78.7 % accepted
+         tors  :   103 moves,   73.8 % accepted
+         hop   :    35 moves,   60.0 % accepted
+         flip  :    18 moves,   55.6 % accepted
+
+     === Stage 4: tight re-optimization of 194 conformers (fmax =  0.010 eV/A) ===
+       conformer    1  E =        -0.014717  opt   61 st          
+       conformer    2  E =        -0.011436  opt   50 st          
+       conformer    3  E =         0.004423  opt   61 st          
+       conformer    4  E =        -0.016408  opt  115 st          
+       conformer    5  E =         0.005171  opt   80 st          
+       conformer    6  E =         0.009170  opt  118 st          
+       conformer    7  E =         0.025768  opt   64 st          
+       conformer    8  E =         0.025562  opt   77 st          
+       conformer    9  E =         0.027614  opt   81 st          
+       conformer   10  E =         0.028955  opt   63 st          
+       conformer   11  E =         0.000849  opt  162 st          
+       conformer   12  E =         0.031722  opt   62 st          
+       conformer   13  E =        -0.000533  opt   93 st          
+       conformer   14  E =         0.046550  opt   58 st          
+       conformer   15  E =         0.007937  opt  155 st          
+       conformer   16  E =         0.017373  opt   92 st          
+       conformer   17  E =         0.051502  opt   59 st          
+       conformer   18  E =         0.047684  opt   62 st          
+       conformer   19  E =         0.012382  opt  164 st          
+       conformer   20  E =        -0.002750  opt  162 st          
+       conformer   21  E =        -0.003055  opt  179 st          
+       conformer   22  E =        -0.009859  opt  209 st          
+       conformer   23  E =        -0.005421  opt  165 st          
+       conformer   24  E =         0.052398  opt   67 st          
+       conformer   25  E =         0.058193  opt  125 st          
+       conformer   26  E =         0.007173  opt  236 st          
+       conformer   27  E =         0.034170  opt  127 st          
+       conformer   28  E =         0.069352  opt   35 st          
+       conformer   29  E =         0.027019  opt  137 st          
+       conformer   30  E =         0.039653  opt  135 st          
+       conformer   31  E =        -0.028781  opt  241 st          
+       conformer   32  E =         0.044213  opt  126 st          
+       conformer   33  E =         0.014958  opt  167 st          
+       conformer   34  E =         0.058460  opt   82 st          
+       conformer   35  E =         0.064688  opt   78 st          
+       conformer   36  E =         0.057904  opt  129 st          
+       conformer   37  E =         0.009334  opt  210 st          
+       conformer   38  E =         0.010084  opt  256 st          
+       conformer   39  E =        -0.013982  opt  124 st          
+       conformer   40  E =         0.003744  opt  259 st          
+       conformer   41  E =         0.041901  opt  250 st          
+       conformer   42  E =        -0.001595  opt  192 st          
+       conformer   43  E =         0.008884  opt  276 st          
+       conformer   44  E =         0.061361  opt   64 st          
+       conformer   45  E =         0.041908  opt  157 st          
+       conformer   46  E =         0.000579  opt  182 st          
+       conformer   47  E =         0.002059  opt  300 st          
+       conformer   48  E =         0.082821  opt   48 st          
+       conformer   49  E =         0.021334  opt  214 st          
+       conformer   50  E =         0.048898  opt  163 st          
+       conformer   51  E =         0.065145  opt  164 st          
+       conformer   52  E =         0.047879  opt  200 st          
+       conformer   53  E =         0.055398  opt   76 st          
+       conformer   54  E =         0.037976  opt  186 st          
+       conformer   55  E =         0.020974  opt  153 st          
+       conformer   56  E =         0.044170  opt  197 st          
+       conformer   57  E =         0.013436  opt  187 st          
+       conformer   58  E =        -0.039313  opt  271 st          
+       conformer   59  E =        -0.015768  opt  268 st          
+       conformer   60  E =         0.005810  opt  300 st          
+       conformer   61  E =         0.091781  opt   87 st          
+       conformer   62  E =         0.078507  opt   69 st          
+       conformer   63  E =         0.028882  opt  142 st          
+       conformer   64  E =         0.043513  opt  216 st          
+       conformer   65  E =         0.038139  opt  233 st          
+       conformer   66  E =         0.003912  opt  166 st          
+       conformer   67  E =         0.052024  opt   82 st          
+       conformer   68  E =         0.006110  opt  111 st          
+       conformer   69  E =         0.004897  opt  226 st          
+       conformer   70  E =         0.028554  opt  234 st          
+       conformer   71  E =         0.027443  opt  256 st          
+       conformer   72  E =         0.044282  opt  192 st          
+       conformer   73  E =        -0.005374  opt  300 st          
+       conformer   74  E =         0.064261  opt  197 st          
+       conformer   75  E =         0.085465  opt  119 st          
+       conformer   76  E =         0.064053  opt  192 st          
+       conformer   77  E =         0.096359  opt   52 st          
+       conformer   78  E =         0.077328  opt  106 st          
+       conformer   79  E =         0.061410  opt   87 st          
+       conformer   80  E =         0.109228  opt   62 st          
+       conformer   81  E =         0.051553  opt  179 st          
+       conformer   82  E =         0.061840  opt  162 st          
+       conformer   83  E =         0.074195  opt  214 st          
+       conformer   84  E =         0.048612  opt  206 st          
+       conformer   85  E =         0.058548  opt  227 st          
+       conformer   86  E =         0.059074  opt  300 st          
+       conformer   87  E =         0.082194  opt  103 st          
+       conformer   88  E =         0.036008  opt  300 st          
+       conformer   89  E =         0.073432  opt  267 st          
+       conformer   90  E =         0.009797  opt  300 st          
+       conformer   91  E =         0.095585  opt  118 st          
+       conformer   92  E =         0.094414  opt   64 st          
+       conformer   93  E =         0.036130  opt  210 st          
+       conformer   94  E =         0.002565  opt  300 st          
+       conformer   95  E =         0.118412  opt   61 st          
+       conformer   96  E =         0.028078  opt  300 st          
+       conformer   97  E =         0.041802  opt  154 st          
+       conformer   98  E =         0.093636  opt  119 st          
+       conformer   99  E =         0.103752  opt   85 st          
+       conformer  100  E =         0.040837  opt  292 st          
+       conformer  101  E =         0.133506  opt   69 st          
+       conformer  102  E =         0.045207  opt  253 st          
+       conformer  103  E =         0.053507  opt  300 st          
+       conformer  104  E =         0.055658  opt  161 st          
+       conformer  105  E =         0.091619  opt   67 st          
+       conformer  106  E =         0.088221  opt   84 st          
+       conformer  107  E =         0.052485  opt  110 st          
+       conformer  108  E =        -0.008112  opt  300 st          
+       conformer  109  E =         0.052533  opt  282 st          
+       conformer  110  E =         0.105539  opt  106 st          
+       conformer  111  E =         0.017986  opt  300 st          
+       conformer  112  E =         0.076271  opt  300 st          
+       conformer  113  E =         0.026262  opt  298 st          
+       conformer  114  E =         0.042070  opt  300 st          
+       conformer  115  E =         0.029842  opt  300 st          
+       conformer  116  E =         0.045433  opt  300 st          
+       conformer  117  E =         0.133560  opt   64 st          
+       conformer  118  E =         0.080184  opt  193 st          
+       conformer  119  E =         0.132263  opt   80 st          
+       conformer  120  E =         0.107795  opt  102 st          
+       conformer  121  E =         0.096235  opt  205 st          
+       conformer  122  E =         0.108539  opt   95 st          
+       conformer  123  E =         0.015115  opt  300 st          
+       conformer  124  E =         0.084178  opt  218 st          
+       conformer  125  E =         0.092903  opt  129 st          
+       conformer  126  E =         0.123818  opt   89 st          
+       conformer  127  E =         0.050116  opt   68 st          
+       conformer  128  E =         0.123590  opt  153 st          
+       conformer  129  E =         0.033533  opt  237 st          
+       conformer  130  E =         0.006779  opt  190 st          
+       conformer  131  E =         0.080603  opt  230 st          
+       conformer  132  E =         0.038190  opt  300 st          
+       conformer  133  E =         0.136406  opt   63 st          
+       conformer  134  E =         0.068053  opt  287 st          
+       conformer  135  E =         0.018551  opt  300 st          
+       conformer  136  E =         0.036988  opt  300 st          
+       conformer  137  E =         0.157752  opt   34 st          
+       conformer  138  E =         0.156139  opt   63 st          
+       conformer  139  E =         0.068120  opt  266 st          
+       conformer  140  E =         0.061256  opt  300 st          
+       conformer  141  E =         0.122397  opt  171 st          
+       conformer  142  E =         0.129283  opt   81 st          
+       conformer  143  E =         0.044976  opt  190 st          
+       conformer  144  E =         0.131158  opt   81 st          
+       conformer  145  E =         0.162168  opt   49 st          
+       conformer  146  E =         0.036742  opt  300 st          
+       conformer  147  E =         0.014100  opt  300 st          
+       conformer  148  E =         0.091635  opt  249 st          
+       conformer  149  E =         0.065731  opt  300 st          
+       conformer  150  E =         0.033154  opt  243 st          
+       conformer  151  E =         0.105540  opt  104 st          
+       conformer  152  E =         0.047483  opt  300 st          
+       conformer  153  E =         0.088517  opt  280 st          
+       conformer  154  E =         0.110278  opt  290 st          
+       conformer  155  E =         0.045296  opt  276 st          
+       conformer  156  E =         0.025399  opt  280 st          
+       conformer  157  E =         0.070317  opt  300 st          
+       conformer  158  E =         0.146210  opt  137 st          
+       conformer  159  E =         0.057037  opt  137 st          
+       conformer  160  E =         0.049796  opt  225 st          
+       conformer  161  E =         0.130628  opt  197 st          
+       conformer  162  E =         0.073218  opt  280 st          
+       conformer  163  E =         0.130281  opt  131 st          
+       conformer  164  E =         0.176676  opt   34 st          
+       conformer  165  E =         0.109764  opt  267 st          
+       conformer  166  E =         0.072043  opt  263 st          
+       conformer  167  E =         0.059466  opt  184 st          
+       conformer  168  E =         0.071303  opt  262 st          
+       conformer  169  E =         0.144164  opt   76 st          
+       conformer  170  E =         0.068523  opt  300 st          
+       conformer  171  E =         0.062092  opt  288 st          
+       conformer  172  E =         0.047370  opt  300 st          
+       conformer  173  E =         0.126692  opt  151 st          
+       conformer  174  E =         0.052074  opt  300 st          
+       conformer  175  E =         0.043261  opt  203 st          
+       conformer  176  E =         0.153085  opt   96 st          
+       conformer  177  E =         0.144787  opt  121 st          
+       conformer  178  E =         0.188523  opt   59 st          
+       conformer  179  E =         0.047696  opt  300 st          
+       conformer  180  E =         0.130769  opt  239 st          
+       conformer  181  E =         0.059170  opt  300 st          
+       conformer  182  E =         0.077782  opt  252 st          
+       conformer  183  E =         0.065580  opt  212 st          
+       conformer  184  E =         0.082967  opt  117 st          
+       conformer  185  E =         0.005226  opt  123 st          
+       conformer  186  E =         0.119831  opt  169 st          
+       conformer  187  E =         0.042035  opt  160 st          
+       conformer  188  E =         0.052122  opt  294 st          
+       conformer  189  E =         0.201206  opt   87 st          
+       conformer  190  E =         0.173762  opt  204 st          
+       conformer  191  E =         0.082858  opt  300 st          
+       conformer  192  E =         0.077964  opt  300 st          
+       conformer  193  E =         0.154496  opt  234 st          
+       conformer  194  E =         0.065581  opt  300 st          
+
+     Ensemble: 194 -> 126 unique conformers within  0.300 eV ( 6.92 kcal/mol)
+
+     === Adsorption energies with uff ===
+       E(substrate) =           0.000000 eV   E(adsorbate,gas) =           0.221986 eV
+
+     Final ensemble (uff)
+       #        E (eV)      dE (eV) dE(kcal/mol)   pop(%)   Eads(eV)  found  origin      binding
+        1       -0.039313      0.0000       0.000    12.68    -0.2613      2  mc          no bond: C5..O 3.39 h=1.29
+        2       -0.028781      0.0105       0.243     8.41    -0.2508      3  mtd         no bond: O3..Bi 3.51 h=1.74
+        3       -0.016408      0.0229       0.528     5.20    -0.2384     12  mc          no bond: O2..O 3.38 h=1.82
+        4       -0.009859      0.0295       0.679     4.03    -0.2318      1  mc          no bond: O1..V 2.87 h=1.52
+        5       -0.008112      0.0312       0.720     3.76    -0.2301      4  init        no bond: O2..V 2.81 h=1.60
+        6       -0.005421      0.0339       0.782     3.39    -0.2274      4  mtd         no bond: O3..V 2.98 h=1.14
+        7       -0.005374      0.0339       0.783     3.38    -0.2274      1  mc          no bond: O2..Bi 3.38 h=1.84
+        8       -0.003055      0.0363       0.836     3.09    -0.2250      1  mc          no bond: O3..O 3.48 h=1.71
+        9       -0.002750      0.0366       0.843     3.05    -0.2247      1  mc          no bond: O1..V 2.91 h=1.85
+       10       -0.000533      0.0388       0.894     2.80    -0.2225     21  mc          no bond: O2..Bi 3.56 h=2.02
+       11        0.000579      0.0399       0.920     2.68    -0.2214      2  mc          no bond: O2..O 2.96 h=1.81
+       12        0.002565      0.0419       0.966     2.48    -0.2194      1  init        no bond: O2..O 2.96 h=1.32
+       13        0.004897      0.0442       1.019     2.27    -0.2171      2  mtd         no bond: C6..O 3.56 h=1.66
+       14        0.005171      0.0445       1.026     2.24    -0.2168     23  mc          no bond: O2..O 3.46 h=1.76
+       15        0.006779      0.0461       1.063     2.11    -0.2152      1  mc          no bond: O2..V 3.02 h=1.45
+       16        0.007937      0.0472       1.090     2.02    -0.2140      5  mc          no bond: O1..O 3.09 h=2.12
+       17        0.010084      0.0494       1.139     1.85    -0.2119      4  mc          no bond: O2..O 3.13 h=2.13
+       18        0.012382      0.0517       1.192     1.70    -0.2096      7  mtd         no bond: O2..O 3.56 h=1.90
+       19        0.013436      0.0527       1.216     1.63    -0.2086      2  mtd         no bond: C6..O 3.30 h=1.66
+       20        0.014100      0.0534       1.232     1.59    -0.2079      8  mc          no bond: O1..V 3.02 h=1.47
+       21        0.018551      0.0579       1.334     1.33    -0.2034      1  mc          no bond: O1..V 2.65 h=1.49
+       22        0.020974      0.0603       1.390     1.21    -0.2010      9  mtd         no bond: O3..O 3.33 h=1.77
+       23        0.021334      0.0606       1.399     1.20    -0.2007      2  mc          no bond: O1..V 2.93 h=1.87
+       24        0.025399      0.0647       1.492     1.02    -0.1966      1  mc          no bond: C5..O 3.57 h=1.56
+       25        0.025768      0.0651       1.501     1.01    -0.1962     10  mc          no bond: O2..O 3.22 h=1.96
+       26        0.027443      0.0668       1.539     0.94    -0.1945      7  mtd         no bond: O2..V 2.88 h=1.51
+       27        0.028882      0.0682       1.573     0.89    -0.1931      1  gc          no bond: O3..V 2.96 h=1.15
+       28        0.028955      0.0683       1.574     0.89    -0.1930      1  mc          no bond: O3..O 3.28 h=1.84
+       29        0.029842      0.0692       1.595     0.86    -0.1921      1  mtd         no bond: O2..O 3.18 h=1.89
+       30        0.031722      0.0710       1.638     0.80    -0.1903     10  mc          no bond: O2..O 3.47 h=1.72
+       31        0.033154      0.0725       1.671     0.76    -0.1888      1  init        no bond: C4..V 3.17 h=1.29
+       32        0.033533      0.0728       1.680     0.74    -0.1885     11  mtd         no bond: O1..Bi 3.47 h=1.89
+       33        0.036008      0.0753       1.737     0.68    -0.1860      2  mc          no bond: O1..O 3.12 h=2.17
+       34        0.036130      0.0754       1.740     0.67    -0.1859      2  mtd         no bond: C6..V 3.12 h=1.12
+       35        0.038139      0.0775       1.786     0.62    -0.1838      2  mc          no bond: O1..V 2.74 h=1.15
+       36        0.038190      0.0775       1.787     0.62    -0.1838      2  mc          no bond: O2..O 3.32 h=1.49
+       37        0.039653      0.0790       1.821     0.59    -0.1823     18  mtd         no bond: O3..O 3.60 h=1.80
+       38        0.042070      0.0814       1.877     0.53    -0.1799      3  init        no bond: C5..V 3.12 h=1.02
+       39        0.043513      0.0828       1.910     0.50    -0.1785      4  mc          no bond: O1..O 3.21 h=2.20
+       40        0.044170      0.0835       1.925     0.49    -0.1778      6  mtd         no bond: O3..O 3.02 h=1.88
+       41        0.044976      0.0843       1.944     0.48    -0.1770     10  mc          no bond: C6..O 3.42 h=1.68
+       42        0.045207      0.0845       1.949     0.47    -0.1768      1  init        no bond: O2..V 2.81 h=1.24
+       43        0.045296      0.0846       1.951     0.47    -0.1767      1  mtd         no bond: O1..Bi 3.42 h=2.38
+       44        0.045433      0.0847       1.954     0.47    -0.1766      3  mc          no bond: O3..V 2.92 h=1.32
+       45        0.047370      0.0867       1.999     0.43    -0.1746      1  mc          no bond: O1..V 2.73 h=1.48
+       46        0.047483      0.0868       2.002     0.43    -0.1745     14  mc          no bond: O1..O 3.26 h=1.97
+       47        0.047684      0.0870       2.006     0.43    -0.1743      4  mc          no bond: O2..O 3.44 h=1.86
+       48        0.049796      0.0891       2.055     0.40    -0.1722      1  mc          no bond: O1..V 2.86 h=1.03
+       49        0.051502      0.0908       2.094     0.37    -0.1705      6  mtd         no bond: O3..V 3.23 h=1.15
+       50        0.052024      0.0913       2.106     0.36    -0.1700      1  mc          no bond: O1..Bi 3.57 h=2.12
+       ... (76 more)
+
+     Output files:
+       ./results_uff/gly_bivo4_uff.energies.dat
+       ./results_uff/gly_bivo4_uff.all_configurations.xyz
+       ./results_uff/gly_bivo4_uff.all_configurations.xsf
+       ./results_uff/gly_bivo4_uff.best_configuration.xyz
+       ./results_uff/gly_bivo4_uff.best_configuration.xsf
+       ./results_uff/gly_bivo4_uff.summary.dat
+       ./results_uff/gly_bivo4_uff_conformers/conf_NNN.pwi
+
+     Optimizations: 615  (failed SCF/opt: 0, topology changes rejected: 0)
+
+     Energy/force evaluations
+       uff:    50622 calls,        192.1 s wall (    0.004 s/call)
+ 
+     CONFORMATION :   3m20.06s CPU   3m20.80s WALL
+
+ 
+   This run was terminated on:  19:45:53  14Dec2026            
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

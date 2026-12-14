@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# conf_status: progress of a running (or finished) conformational.x job
+#   usage: conf_status file.out [-w]      (-w: refresh every 10 s)
+f="$1"; [ -f "$f" ] || { echo "usage: conf_status <conformational.x output> [-w]"; exit 1; }
+show() {
+  stage=$(grep -a "=== " "$f" | tail -1 | sed 's/^ *//')
+  bar=$(grep -aE '^ +\[[#.]+\]' "$f" | tail -1 | sed 's/^ *//')
+  last=$(grep -aE '^ +(INIT|MTD|GC|MC) +[0-9]|^ +conformer +[0-9]' "$f" | tail -1 | sed 's/^ *//')
+  best=$(grep -aoE 'E = +-?[0-9]+\.[0-9]+' "$f" | awk '{print $3}' | sort -g | head -1)
+  nconf=$(grep -aoE 'nconf +[0-9]+' "$f" | tail -1 | awk '{print $2}')
+  echo "file   : $f"
+  echo "stage  : ${stage:-starting}"
+  echo "status : ${bar:-no optimization finished yet}"
+  # progress inside the current stage, from the log itself
+  n=$(echo "$stage" | grep -oE '\(([0-9]+) (runs|children|steps|random)|of ([0-9]+) conformers' | grep -oE '[0-9]+' | head -1)
+  case "$stage" in
+    *"Stage 0"*) k=$(grep -ac "^ *INIT " "$f"); n=$((n+1)) ;;
+    *"Stage 2"*) k=$(grep -ac "^ *GC " "$f") ;;
+    *"Stage 3"*) k=$(grep -ac "^ *MC " "$f") ;;
+    *"Stage 4"*) k=$(sed -n '/Stage 4/,$p' "$f" | grep -ac "^ *conformer ") ;;
+    *"Stage 5"*) k=$(sed -n '/Stage 5/,$p' "$f" | grep -ac "^ *conformer ") ;;
+    *) k="" ;;
+  esac
+  [ -n "$k" ] && [ -n "$n" ] && [ "$n" -gt 0 ] && echo "in stage: $k/$n ($((100*k/n))%)"
+  [ -n "$last" ]  && echo "last   : $last"
+  [ -n "$best" ]  && echo "best E : $best eV   conformers: ${nconf:-0}"
+  if grep -aq "JOB DONE" "$f"; then echo "state  : finished"
+  elif grep -aq "Error in routine" "$f"; then echo "state  : ERROR"; grep -aA2 "Error in routine" "$f" | tail -2
+  else echo "state  : running"; fi
+}
+if [ "$2" = "-w" ]; then
+  while true; do clear; show; grep -aq "JOB DONE\|Error in routine" "$f" && break; sleep 10; done
+else show; fi
