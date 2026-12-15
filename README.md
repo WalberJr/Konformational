@@ -66,10 +66,6 @@ Konformational/
 │   ├── conf_search.f90         search stages (init, MTD, GC, MC, final, refine)
 │   ├── conf_util.f90  conf_c.c utilities (RNG, rotations, minimum image)
 │   └── Makefile
-├── intel/
-│   ├── build_intel.sh  # one-command build with Intel oneAPI (Environ, QE, xtb, conformational.x)
-│   ├── env_intel.sh    # loads the Intel toolchain (oneAPI installer or conda env)
-│   └── bin/mpiifx      # mpiifx wrapper (adds the ifx mpi.mod directory)
 ├── examples/
 │   └── glycerol_BiVO4/ # glycerol on a BiVO4 slab, UFF engine, with reference results
 ├── doc/
